@@ -1,0 +1,186 @@
+.progress-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.progress-page h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #333;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card.streak-card {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.streak-card .stat-value {
+  color: white;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.streak-card .stat-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.progress-section {
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.task-stats-list,
+.recent-logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-stat-item,
+.log-entry {
+  padding: 1.5rem;
+  background: var(--background-color);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.task-stat-header,
+.log-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.task-stat-name,
+.log-entry-task {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.task-stat-count,
+.log-entry-date {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.task-stat-details,
+.log-entry-details {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-stat-total {
+  font-size: 0.9rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.stat-over,
+.log-over {
+  color: var(--error-color);
+  font-weight: 600;
+}
+
+.stat-under,
+.log-under {
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.empty-progress {
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  padding: 3rem;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.empty-progress p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .progress-page h1 {
+    font-size: 1.5rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .progress-section {
+    padding: 1.5rem;
+  }
+
+  .task-stat-header,
+  .log-entry-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .task-stat-details,
+  .log-entry-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

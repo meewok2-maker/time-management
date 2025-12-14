@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Management Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navigation {
+            background-color: #4a90e2;
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #4a90e2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #357abd;
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .timer-display {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 2rem 0;
+            color: #4a90e2;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .quick-timer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .quick-timer-btn {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .quick-timer-btn:hover {
+            background: #4a90e2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <nav class="navigation">
+            <div class="nav-container">
+                <h1 class="nav-title">⏰ Time Helper</h1>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home'); return false;" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" onclick="showPage('timers'); return false;" class="nav-link" data-page="timers">Timers</a></li>
+                    <li><a href="#" onclick="showPage('progress'); return false;" class="nav-link" data-page="progress">Progress</a></li>
+                    <li><a href="#" onclick="showPage('settings'); return false;" class="nav-link" data-page="settings">Settings</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <h1>Welcome to Time Management Helper</h1>
+                <p style="color: #666; margin-bottom: 2rem;">Your daily companion for better time management</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div class="card" onclick="showPage('timers')" style="cursor: pointer;">
+                        <h2>⏱️ Start Timer</h2>
+                        <p>Set a timer for your tasks</p>
+                    </div>
+                    <div class="card" onclick="showPage('settings')" style="cursor: pointer;">
+                        <h2>📋 Morning Routine</h2>
+                        <p>Set up your daily tasks</p>
+                    </div>
+                    <div class="card" onclick="showPage('progress')" style="cursor: pointer;">
+                        <h2>📊 View Progress</h2>
+                        <p>See your streaks and improvements</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timers Page -->
+            <div id="timers" class="page">
+                <h1>Task Timers</h1>
+                <div class="card">
+                    <h2>Create New Timer</h2>
+                    <input type="text" id="task-name" class="input-field" placeholder="Task name (e.g., Shower, Breakfast)">
+                    <input type="number" id="minutes" class="input-field" placeholder="Duration (minutes)" value="10" min="1" max="120">
+                    <button class="btn btn-primary" onclick="startTimer()" style="width: 100%;">Start Timer</button>
+                </div>
+                <div class="card">
+                    <h3>Quick Start</h3>
+                    <div class="quick-timer-grid">
+                        <div class="quick-timer-btn" onclick="quickTimer('Shower', 10)">Shower<br>10 min</div>
+                        <div class="quick-timer-btn" onclick="quickTimer('Breakfast', 15)">Breakfast<br>15 min</div>
+                        <div class="quick-timer-btn" onclick="quickTimer('Exercise', 30)">Exercise<br>30 min</div>
+                        <div class="quick-timer-btn" onclick="quickTimer('Meditation', 5)">Meditation<br>5 min</div>
+                    </div>
+                </div>
+                <div id="active-timer" class="card" style="display: none;">
+                    <h2 id="timer-task-name"></h2>
+                    <div class="timer-display" id="timer-display">00:00</div>
+                    <div class="timer-controls">
+                        <button class="btn btn-secondary" id="pause-btn" onclick="pauseTimer()">Pause</button>
+                        <button class="btn btn-primary" id="resume-btn" onclick="resumeTimer()" style="display: none;">Resume</button>
+                        <button class="btn btn-primary" style="background: #e74c3c;" onclick="stopTimer()">Stop</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div id="progress" class="page">
+                <h1>Progress Tracker</h1>
+                <div class="card">
+                    <h2>Statistics</h2>
+                    <div id="stats-display"></div>
+                </div>
+                <div class="card">
+                    <h2>Recent Activity</h2>
+                    <div id="logs-display"></div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page">
+                <h1>Settings</h1>
+                <div class="card">
+                    <h2>⏰ Wake-Up Time</h2>
+                    <input type="time" id="wake-up-time" class="input-field" value="07:00">
+                    <button class="btn btn-primary" onclick="saveWakeUpTime()">Save</button>
+                </div>
+                <div class="card">
+                    <h2>📋 Morning Routine Tasks</h2>
+                    <input type="text" id="new-task-name" class="input-field" placeholder="Task name">
+                    <input type="number" id="new-task-duration" class="input-field" placeholder="Duration (minutes)" value="10">
+                    <button class="btn btn-primary" onclick="addTask()" style="width: 100%;">Add Task</button>
+                    <div id="tasks-list" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            
+            if (pageId === 'progress') {
+                loadProgress();
+            } else if (pageId === 'settings') {
+                loadSettings();
+            }
+        }
+
+        // Timer functionality
+        let timerInterval = null;
+        let timeLeft = 0;
+        let isRunning = false;
+        let currentTask = null;
+
+        function startTimer() {
+            const taskName = document.getElementById('task-name').value.trim();
+            const minutes = parseInt(document.getElementById('minutes').value);
+            
+            if (!taskName || minutes <= 0) {
+                alert('Please enter a task name and valid duration');
+                return;
+            }
+
+            currentTask = { name: taskName, minutes: minutes };
+            timeLeft = minutes * 60;
+            isRunning = true;
+            
+            document.getElementById('timer-task-name').textContent = taskName;
+            document.getElementById('active-timer').style.display = 'block';
+            document.getElementById('pause-btn').style.display = 'inline-block';
+            document.getElementById('resume-btn').style.display = 'none';
+            
+            startTimerInterval();
+        }
+
+        function quickTimer(name, minutes) {
+            document.getElementById('task-name').value = name;
+            document.getElementById('minutes').value = minutes;
+            startTimer();
+        }
+
+        function startTimerInterval() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if (isRunning && timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (timeLeft === 0) {
+                        timerComplete();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer-display').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            document.getElementById('pause-btn').style.display = 'none';
+            document.getElementById('resume-btn').style.display = 'inline-block';
+        }
+
+        function resumeTimer() {
+            isRunning = true;
+            document.getElementById('pause-btn').style.display = 'inline-block';
+            document.getElementById('resume-btn').style.display = 'none';
+            startTimerInterval();
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isRunning = false;
+            document.getElementById('active-timer').style.display = 'none';
+            
+            if (currentTask && timeLeft < currentTask.minutes * 60) {
+                saveTimerLog(currentTask.name, currentTask.minutes, (currentTask.minutes * 60 - timeLeft));
+            }
+            
+            currentTask = null;
+        }
+
+        function timerComplete() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            
+            // Play sound
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+            
+            // Notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Timer Complete!', {
+                    body: `${currentTask.name} timer has finished.`,
+                    icon: '⏰'
+                });
+            }
+            
+            saveTimerLog(currentTask.name, currentTask.minutes, currentTask.minutes * 60);
+            alert(`Timer complete! ${currentTask.name} finished.`);
+            stopTimer();
+        }
+
+        // Storage functions
+        function saveTimerLog(taskName, plannedMinutes, actualSeconds) {
+            const logs = JSON.parse(localStorage.getItem('timerLogs') || '[]');
+            logs.unshift({
+                taskName,
+                plannedMinutes,
+                actualSeconds,
+                date: new Date().toISOString()
+            });
+            localStorage.setItem('timerLogs', JSON.stringify(logs));
+        }
+
+        function loadProgress() {
+            const logs = JSON.parse(localStorage.getItem('timerLogs') || '[]');
+            
+            if (logs.length === 0) {
+                document.getElementById('stats-display').innerHTML = '<p>No data yet. Start using timers!</p>';
+                document.getElementById('logs-display').innerHTML = '<p>No activity yet.</p>';
+                return;
+            }
+            
+            const totalTasks = logs.length;
+            const totalTime = logs.reduce((sum, log) => sum + log.actualSeconds, 0);
+            const avgTime = Math.round(totalTime / totalTasks / 60);
+            
+            document.getElementById('stats-display').innerHTML = `
+                <p><strong>Total Tasks:</strong> ${totalTasks}</p>
+                <p><strong>Total Time:</strong> ${Math.round(totalTime / 60)} minutes</p>
+                <p><strong>Average Time:</strong> ${avgTime} minutes</p>
+            `;
+            
+            const recentLogs = logs.slice(0, 10).map(log => {
+                const date = new Date(log.date);
+                const actualMins = Math.round(log.actualSeconds / 60);
+                return `
+                    <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 0.5rem;">
+                        <strong>${log.taskName}</strong> - ${actualMins} min
+                        <div style="font-size: 0.9rem; color: #666;">
+                            ${date.toLocaleDateString()} ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('logs-display').innerHTML = recentLogs || '<p>No activity yet.</p>';
+        }
+
+        function loadSettings() {
+            const wakeUpTime = localStorage.getItem('wakeUpTime') || '07:00';
+            document.getElementById('wake-up-time').value = wakeUpTime;
+            
+            const tasks = JSON.parse(localStorage.getItem('morningRoutine') || '[]');
+            displayTasks(tasks);
+        }
+
+        function saveWakeUpTime() {
+            const time = document.getElementById('wake-up-time').value;
+            localStorage.setItem('wakeUpTime', time);
+            alert('Wake-up time saved!');
+        }
+
+        function addTask() {
+            const name = document.getElementById('new-task-name').value.trim();
+            const duration = parseInt(document.getElementById('new-task-duration').value);
+            
+            if (!name) {
+                alert('Please enter a task name');
+                return;
+            }
+            
+            const tasks = JSON.parse(localStorage.getItem('morningRoutine') || '[]');
+            tasks.push({ name, duration: duration || 0 });
+            localStorage.setItem('morningRoutine', JSON.stringify(tasks));
+            
+            document.getElementById('new-task-name').value = '';
+            document.getElementById('new-task-duration').value = '10';
+            displayTasks(tasks);
+        }
+
+        function displayTasks(tasks) {
+            const list = document.getElementById('tasks-list');
+            if (tasks.length === 0) {
+                list.innerHTML = '<p style="color: #999;">No tasks added yet.</p>';
+                return;
+            }
+            
+            list.innerHTML = tasks.map((task, index) => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 0.5rem;">
+                    <div>
+                        <strong>${index + 1}. ${task.name}</strong>
+                        ${task.duration > 0 ? `<span style="color: #666;"> - ${task.duration} min</span>` : ''}
+                    </div>
+                    <button class="btn btn-secondary" onclick="removeTask(${index})" style="padding: 0.5rem 1rem;">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removeTask(index) {
+            const tasks = JSON.parse(localStorage.getItem('morningRoutine') || '[]');
+            tasks.splice(index, 1);
+            localStorage.setItem('morningRoutine', JSON.stringify(tasks));
+            displayTasks(tasks);
+        }
+
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>
+

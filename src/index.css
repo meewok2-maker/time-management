@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Kpop Peach Pink Theme */
+  --primary-color: #FF9EAA;      /* Peach Pink */
+  --primary-dark: #FF758F;       /* Stronger Pink */
+  --secondary-color: #C8A2C8;    /* Soft Lilac */
+  --accent-color: #FFD1D1;       /* Light Peach */
+  
+  --background-color: #FFF5F7;   /* Very light pinkish white */
+  --surface-color: #FFFFFF;      /* White */
+  
+  --text-primary: #4A4A4A;       /* Soft Dark Grey */
+  --text-secondary: #888888;     /* Soft Grey */
+  
+  --success-color: #95E1D3;      /* Pastel Mint */
+  --error-color: #F38181;        /* Pastel Red */
+  
+  --border-radius: 16px;
+  --shadow-sm: 0 4px 12px rgba(255, 158, 170, 0.15);
+  --shadow-md: 0 8px 24px rgba(255, 117, 143, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+#root {
+  min-height: 100vh;
+}
